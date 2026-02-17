@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ma Boutique Officielle</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f4f4f4; padding:20px; }
+h1 { text-align:center; }
+.product { background:white; padding:15px; margin-bottom:20px; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+button { padding:12px; background:#25D366; color:white; border:none; border-radius:5px; cursor:pointer; width:100%; font-size:16px; }
+form { background:white; padding:20px; border-radius:10px; display:none; margin-top:20px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+input, select { width:100%; padding:10px; margin-bottom:10px; font-size:15px; }
+.total { font-weight:bold; margin-bottom:10px; }
+.info { background:#fff3cd; padding:10px; border-radius:5px; margin-bottom:15px; font-size:14px; }
+</style>
+</head>
+<body>
+
+<h1>Ma Boutique</h1>
+
+<div class="info">
+🚚 Livraison partout en Tunisie<br>
+💵 Paiement à la livraison<br>
+⏱ Délai : 24h – 48h<br>
+📦 Frais de livraison : 9 DT
+</div>
+
+<div class="product">
+<h3>Produit 1</h3>
+<p>Prix : 18 DT</p>
+<button onclick="selectProduct('Produit 1', 18)">Commander</button>
+</div>
+
+<div class="product">
+<h3>Produit 2</h3>
+<p>Prix : 25 DT</p>
+<button onclick="selectProduct('Produit 2', 25)">Commander</button>
+</div>
+
+<form id="orderForm">
+<h2>Informations de livraison</h2>
+
+<input type="text" id="nom" placeholder="Nom" required>
+<input type="text" id="prenom" placeholder="Prénom" required>
+<input type="text" id="adresse" placeholder="Adresse complète" required>
+<input type="tel" id="telephone" placeholder="Téléphone" required>
+
+<div class="total" id="totalPrice"></div>
+
+<button type="submit">Confirmer la commande</button>
+</form>
+
+<script>
+let selectedProduct = "";
+let productPrice = 0;
+const deliveryFee = 9;
+
+function selectProduct(product, price) {
+    selectedProduct = product;
+    productPrice = price;
+
+    const total = productPrice + deliveryFee;
+    document.getElementById("totalPrice").innerText =
+        "Total à payer : " + total + " DT (Paiement à la livraison)";
+
+    document.getElementById("orderForm").style.display = "block";
+    window.scrollTo(0, document.body.scrollHeight);
+}
+
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nom = document.getElementById("nom").value;
+    const prenom = document.getElementById("prenom").value;
+    const adresse = document.getElementById("adresse").value;
+    const telephone = document.getElementById("telephone").value;
+
+    const total = productPrice + deliveryFee;
+
+    const message = `
+Nouvelle commande
+-----------------------
+Produit: ${selectedProduct}
+Prix produit: ${productPrice} DT
+Livraison: 9 DT
+Total: ${total} DT
+
+Nom: ${nom}
+Prénom: ${prenom}
+Adresse: ${adresse}
+Téléphone: ${telephone}
+
+Livraison sous 24h-48h
+Paiement: À la livraison
+`;
+
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappURL = `https://wa.me/21699533245?text=${encodedMessage}`;
+
+    window.location.href = whatsappURL;
+});
+</script>
+
+</body>
+</html>
